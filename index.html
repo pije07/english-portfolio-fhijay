@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Language Portfolio — Fhijay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Floating Toolbar (Hidden on Print/PDF) */
+    .toolbar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 999;
+      display: flex;
+      gap: 8px;
+      background: #000;
+      border: 2px solid #fff;
+      padding: 8px;
+    }
+
+    .toolbar button {
+      background: #fff;
+      color: #000;
+      border: 2px solid #fff;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    /* Slide Container (4 Tight Stacked Slides) */
+    .deck {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-left: 2px solid var(--fg);
+      border-right: 2px solid var(--fg);
+    }
+
+    .slide {
+      min-height: 675px;
+      border-bottom: 3px solid var(--fg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      background: var(--bg);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Top Navigation Strip */
+    .top-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--fg);
+      color: var(--bg);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 24px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .top-bar span:nth-child(2) {
+      text-align: center;
+    }
+
+    .top-bar span:nth-child(3) {
+      text-align: right;
+    }
+
+    /* Main Content Grid */
+    .content {
+      padding: 28px 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .display-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(64px, 8vw, 108px);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-weight: 800;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-left: 4px solid var(--fg);
+      padding-left: 12px;
+      margin-bottom: 14px;
+    }
+
+    .desc {
+      font-size: 14px;
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    /* Tight Monochrome Tags / Grid Boxes */
+    .box-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 2px solid var(--fg);
+      border-left: 2px solid var(--fg);
+    }
+
+    .box-item {
+      border-right: 2px solid var(--fg);
+      border-bottom: 2px solid var(--fg);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .box-item.invert {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    /* Polaroid Frame */
+    .polaroid-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .polaroid {
+      background: var(--fg);
+      color: var(--bg);
+      padding: 12px 12px 16px 12px;
+      border: 2px solid var(--fg);
+      transform: rotate(-2.5deg);
+      max-width: 310px;
+      width: 100%;
+    }
+
+    .polaroid.tilt-right {
+      transform: rotate(2.5deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border: 2px solid var(--bg);
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      font-weight: 800;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Score Badge */
+    .score-banner {
+      display: inline-block;
+      background: var(--fg);
+      color: var(--bg);
+      font-family: 'Anton', sans-serif;
+      font-size: 44px;
+      line-height: 1;
+      padding: 8px 18px;
+      margin-bottom: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Works Stack (Slide 3) */
+    .works-list {
+      border-top: 2px solid var(--fg);
+    }
+
+    .work-row {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      border-bottom: 2px solid var(--fg);
+      padding: 12px 0;
+      align-items: start;
+    }
+
+    .work-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .work-title {
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .work-detail {
+      font-size: 13px;
+    }
+
+    /* Contact Table (Slide 4) */
+    .contact-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid var(--fg);
+      font-size: 13.5px;
+    }
+
+    .contact-table td {
+      border: 2px solid var(--fg);
+      padding: 10px 14px;
+    }
+
+    .contact-table td:first-child {
+      font-weight: 800;
+      text-transform: uppercase;
+      width: 34%;
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    /* Bottom Strip */
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 24px;
+      border-top: 2px solid var(--fg);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Print / PDF Rules */
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #000;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .deck {
+        max-width: 100%;
+        border: none;
+      }
+      .slide {
+        height: 100vh;
+        min-height: 100vh;
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button onclick="window.print()">Save as PDF (Ctrl + P)</button>
+  </div>
+
+  <main class="deck">
+
+    <!-- SLIDE 1: ABOUT ME -->
+    <section class="slide">
+      <div class="top-bar">
+        <span>FHIJAY</span>
+        <span>ENGLISH PORTFOLIO</span>
+        <span>DECEMBER 2026</span>
+      </div>
+
+      <div class="content">
+        <div>
+          <h1 class="display-title">ABOUT ME</h1>
+          <p class="subtitle">HELLO! I AM FHIJAY, A STUDENT FOCUSED ON COMMUNICATING CLEARLY IN ENGLISH.</p>
+          <p class="desc">
+            I am a D3 Informatics Engineering student (Class 1B, NIM 2603039) at Politeknik Negeri Indramayu (POLINDRA). Through active participation in Bahasa Inggris 1 coursework, I focus on building accurate grammar, structured academic writing, and confident oral communication.
+          </p>
+          <div class="box-grid">
+            <div class="box-item invert">01. GRAMMAR &amp; STRUCTURE</div>
+            <div class="box-item">02. ACADEMIC WRITING</div>
+            <div class="box-item">03. READING ANALYSIS</div>
+            <div class="box-item invert">04. ORAL PRESENTATION</div>
+          </div>
+        </div>
+
+        <div class="polaroid-wrap">
+          <div class="polaroid">
+            <div style="background:#000; color:#fff; padding:28px 20px; border:2px solid #000; text-align:left;">
+              <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; margin-bottom:10px;">STUDENT PROFILE</div>
+              <div style="font-family:'Anton',sans-serif; font-size:38px; line-height:1.05; margin-bottom:14px;">FHIJAY<br/>POLINDRA</div>
+              <div style="font-size:12px; border-top:1px solid #fff; padding-top:10px;">
+                Course: Bahasa Inggris 1<br/>
+                Focus: Written &amp; Spoken Fluency<br/>
+                Academic Year: 2026
+              </div>
+            </div>
+            <div class="polaroid-caption">
+              <span>PROFILE CARD</span>
+              <span>POLINDRA // 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span>FHIJAY — ENGLISH LANGUAGE PORTFOLIO</span>
+        <span>01 / ABOUT ME</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: ACHIEVEMENT (100/100 QUIZ PROOF) -->
+    <section class="slide">
+      <div class="top-bar">
+        <span>FHIJAY</span>
+        <span>ENGLISH PORTFOLIO</span>
+        <span>DECEMBER 2026</span>
+      </div>
+
+      <div class="content">
+        <div>
+          <h1 class="display-title">ACHIEVEMENT</h1>
+          <div class="score-banner">100 / 100 POIN</div>
+          <p class="subtitle">PERFECT SCORE — KUIS SESI #14 (1) BAHASA INGGRIS 1</p>
+          <p class="desc">
+            Achieved the maximum score of 100 points on Kuis - Sesi #14 (1) in Bahasa Inggris 1 by answering all 20 out of 20 questions accurately with zero errors. This milestone reflects solid comprehension of English grammar, vocabulary usage, and passage analysis.
+          </p>
+          <div class="box-grid">
+            <div class="box-item invert">SCORE: 100 POINTS</div>
+            <div class="box-item">QUESTIONS: 20 / 20 CORRECT</div>
+            <div class="box-item">ERRORS: 0 INCORRECT</div>
+            <div class="box-item invert">COURSE: BAHASA INGGRIS 1</div>
+          </div>
+        </div>
+
+        <div class="polaroid-wrap">
+          <div class="polaroid tilt-right">
+            <img src="bukti-kuis.jpeg" alt="Bukti Nilai Kuis Bahasa Inggris 1 - 100 Poin" />
+            <div class="polaroid-caption">
+              <span>QUIZ PROOF: 100 POIN</span>
+              <span>20 / 20 CORRECT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span>FHIJAY — ENGLISH LANGUAGE PORTFOLIO</span>
+        <span>02 / ACHIEVEMENT</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ENGLISH WORKS -->
+    <section class="slide">
+      <div class="top-bar">
+        <span>FHIJAY</span>
+        <span>ENGLISH PORTFOLIO</span>
+        <span>DECEMBER 2026</span>
+      </div>
+
+      <div class="content" style="grid-template-columns: 1fr;">
+        <div>
+          <h1 class="display-title">ENGLISH WORKS</h1>
+          <p class="subtitle">SELECTED COURSEWORK ARTIFACTS — BAHASA INGGRIS 1</p>
+          <div class="works-list">
+            <div class="work-row">
+              <div class="work-num">01</div>
+              <div>
+                <div class="work-title">Self-Introduction &amp; Personal Essay</div>
+                <div class="work-detail">Constructing coherent narrative and descriptive paragraphs using accurate verb tenses, transitions, and formal academic vocabulary.</div>
+              </div>
+            </div>
+            <div class="work-row">
+              <div class="work-num">02</div>
+              <div>
+                <div class="work-title">Reading Comprehension &amp; Passage Summary</div>
+                <div class="work-detail">Analyzing English texts, extracting key arguments and main ideas, and rewriting concise, well-structured summaries.</div>
+              </div>
+            </div>
+            <div class="work-row">
+              <div class="work-num">03</div>
+              <div>
+                <div class="work-title">Oral Presentation &amp; Speaking Practice</div>
+                <div class="work-detail">Delivering structured English presentations with clear pronunciation, natural pacing, and confident audience engagement.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span>FHIJAY — ENGLISH LANGUAGE PORTFOLIO</span>
+        <span>03 / ENGLISH WORKS</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: CONTACT ME -->
+    <section class="slide">
+      <div class="top-bar">
+        <span>FHIJAY</span>
+        <span>ENGLISH PORTFOLIO</span>
+        <span>DECEMBER 2026</span>
+      </div>
+
+      <div class="content">
+        <div>
+          <h1 class="display-title">CONTACT ME</h1>
+          <p class="subtitle">LET'S CONNECT AND IMPROVE TOGETHER.</p>
+          <p class="desc">
+            Thank you for reviewing my English Language Portfolio. Feel free to reach out for academic discussions, feedback, or English communication practice.
+          </p>
+          <table class="contact-table">
+            <tr>
+              <td>Name</td>
+              <td>Fhijay (NIM: 2603039 — Class 1B)</td>
+            </tr>
+            <tr>
+              <td>Institution</td>
+              <td>Politeknik Negeri Indramayu (POLINDRA)</td>
+            </tr>
+            <tr>
+              <td>Instagram</td>
+              <td>@fijeh_</td>
+            </tr>
+            <tr>
+              <td>Course</td>
+              <td>Bahasa Inggris 1 — December 2026</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="polaroid-wrap">
+          <div class="polaroid">
+            <div style="background:#000; color:#fff; padding:24px 20px; border:2px solid #000;">
+              <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; margin-bottom:8px;">LEARNING REFLECTION</div>
+              <p style="font-size:13.5px; font-style:italic; line-height:1.5; margin-bottom:14px;">
+                "Scoring 100 points on Kuis Sesi #14 motivated me to keep improving beyond the classroom—strengthening my spontaneous speaking fluency and academic writing accuracy."
+              </p>
+              <div style="font-family:'Anton',sans-serif; font-size:28px; letter-spacing:0.03em;">THANK YOU!</div>
+            </div>
+            <div class="polaroid-caption">
+              <span>REFLECTION</span>
+              <span>FHIJAY // 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span>FHIJAY — ENGLISH LANGUAGE PORTFOLIO</span>
+        <span>04 / CONTACT ME</span>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
